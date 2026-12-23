@@ -1,0 +1,74 @@
+# Parcours SaaS — Tactik
+
+Dernière mise à jour : 23 décembre 2026
+
+## En deux lignes
+
+Une app pour le coach de football amateur : effectif, convocations, présences et composition en cartes au même endroit.
+Cadrage validé, on repart de zéro dans ce repo. Rien n'a encore été testé auprès de vrais coachs.
+
+## Phases
+
+| Phase | Statut | Document | Note |
+| --- | --- | --- | --- |
+| 1. Cadrage | fait | PRODUCT.md, docs/glossary.md | Validé par Antoine le 23 décembre 2026 |
+| 2. Validation (bloquante) | à faire | docs/customer.md, docs/experiments.md, docs/offer.md | Aucune preuve à ce jour |
+| 3. Marque | à faire | docs/positioning.md | |
+| 4. Architecture (bloquante) | à faire | docs/architecture.md, docs/decisions/ | |
+| 5. Juridique | à faire | docs/legal.md | Prépare l'accueil futur des mineurs |
+| 6. Design | à faire | DESIGN.md | Cartes de joueurs originales |
+| 7. Socle | à faire | docs/handoff.md | Kit nexxia-claude-kit à ajouter |
+| 8. Modules | à faire | docs/modules/, docs/features/ | 7 modules en V1 |
+| 9. Lancement | à faire | docs/launch.md | |
+| 10. Mesure | à faire | docs/metrics.md | |
+
+Statuts : à faire · en cours · en attente de preuve · fait · reportée : raison · passée : raison
+
+## Réponses d'entrée
+
+1. Idée et croyance la plus risquée : tout le quotidien du coach dans une app, avec une composition en cartes. Croyance la plus risquée : un coach paie de sa poche pour ça.
+2. Pour qui, et comment ils font aujourd'hui : coachs d'équipes premières adultes, P1 à P4. Convocations et annonces par WhatsApp, exercices sur papier, présences de mémoire. Hypothèse d'Antoine, pas encore vérifiée en entretien.
+3. Accès à de vrais clients : connaissances dans plusieurs clubs, dont Xhoffraix (P2C), Ster-Francorchamps (P1) et Hombourg (P2B).
+4. Preuves existantes : aucune. Rien n'a jamais été en ligne.
+5. Usage perso, pilote ou abonnement ; multi-comptes : pilote gratuit saison 2027-2028 pour 2 coachs connus, puis vente par abonnement. Plusieurs clubs dès le premier jour.
+6. Web, app installable ou natif : app native iPhone et Android, plus un dashboard web coach.
+7. Échéance et temps disponible : bêta avril-juin 2027, reprise de saison mi-juillet 2027. Environ 30 h par semaine.
+
+## Décisions clés
+
+| Date | Phase | Décision | Pourquoi |
+| --- | --- | --- | --- |
+| 2026-12-23 | 1 | Repartir de zéro dans ce repo, ancien code archivé | Cloisonnement entre clubs, rôles et multi-sport étaient faux à la base. Les écrans servent de maquette |
+| 2026-12-23 | 1 | V1 = effectif, séances, convocation, présences, composition, feuille de match | La plus petite chose utile à une équipe pendant un mois |
+| 2026-12-23 | 1 | Pas d'écran joueur en V1 | Le coach est le client. La sélection part vers WhatsApp |
+| 2026-12-23 | 1 | Données de matchs encodées à la main en V1 | Aucun accord de données. Les données automatiques restent une condition de vente |
+| 2026-12-23 | 1 | Chimie en deux niveaux | Le niveau complet dépend de statistiques que la V1 n'a pas |
+| 2026-12-23 | 1 | App native plutôt qu'installable depuis le navigateur | Usage au bord du terrain, notifications à venir |
+| 2026-12-23 | 1 | Le coach paie, deux formules Solo et Solo+ | Vendre à un comité de club prend des mois |
+| 2026-12-23 | 1 | Adultes uniquement pour le pilote | Les mineurs attendent le volet juridique |
+| 2026-12-23 | 1 | Tactik Stats reporté | Aucun profil public de joueur. À rediscuter après 50 coachs payants |
+| 2026-12-23 | 1 | Suivi dans Linear, équipe Tactik (TTK) | Le kit et les skills y créent déjà leurs tickets |
+
+## En attente de preuve
+
+| Expérience | Seuil fixé | Qui | Pour quand |
+| --- | --- | --- | --- |
+| 5 entretiens avec des coachs | Les faits confirment le problème décrit | Antoine | 31 janvier 2027 |
+| Précommande | 3 coachs inconnus paient | Antoine | 1er juillet 2027 |
+| Source des données de matchs | Une voie légale et stable existe | Claude enquête, Antoine tranche | 15 février 2027 |
+
+## Prochaines actions
+
+- [ ] Passer le repo en privé (TTK-3)
+- [ ] Guide d'entretien, puis 5 entretiens (TTK-5, TTK-6)
+- [ ] Enquête données et courrier à l'ACFF (TTK-8, TTK-9)
+- [ ] Architecture : modèle de données et cloisonnement entre clubs (TTK-20)
+- [ ] Archiver l'ancien code et ajouter le kit (TTK-28, TTK-29)
+
+## Repères
+
+- Repo (créé depuis le kit) : nexxia-studio/tactik. Antérieur au kit, qui reste à ajouter.
+- Stack retenue : à décider en phase 4. Point de départ : React Native, React, Supabase, Vercel, Sentry, PostHog.
+- Linear (équipe) : Tactik, clé TTK.
+- Production : aucune.
+- Base de données : `tactik-staging` et `tactik-production` existent chez Supabase (Paris) mais sont en pause. À trancher en phase 4 (TTK-24).

@@ -1,0 +1,66 @@
+# Tactik
+
+Cadrage validé par Antoine le 23 décembre 2026. Cette page fait foi : ce qui n'y figure pas n'est pas dans la version 1.
+
+## Problème
+
+Le coach amateur jongle entre WhatsApp, papier et mémoire pour convoquer, noter les présences et faire son équipe. Rien n'est au même endroit, et rien ne résiste à un bord de terrain en hiver.
+
+## Utilisateur
+
+Le coach d'une équipe première adulte de football provincial (P1 à P4), province de Liège d'abord. Il paie lui-même.
+
+## Promesse
+
+Tout le quotidien du coach dans une seule app, avec une composition en cartes qui donne envie de la montrer.
+
+WhatsApp reste le canal de groupe : ce n'est pas pour le remplacer qu'un coach paie.
+
+## Version 1
+
+- **Effectif** : le coach crée ses joueurs, avec poste préféré et secondaire.
+- **Séances et matchs** planifiés, encodés à la main.
+- **Convocation** : joueurs présents par défaut, message prêt à envoyer au groupe WhatsApp.
+- **Présences** cochées au bord du terrain.
+- **Composition** : deux ou trois compositions en cartes, avec chimie de niveau 1, exportées en image.
+- **Feuille de match** : score, buteurs, passeurs.
+- **Page fondateur** : un curseur par critère de chimie.
+
+## Hors périmètre
+
+- Écran joueur, exercices, amendes, statistiques, classement.
+- Données officielles automatiques : condition de vente, pas du pilote.
+- Mineurs, formule Club, Tactik Stats, super-dashboard, autres sports.
+
+## Décisions prises
+
+| Sujet | Décision |
+| --- | --- |
+| Code existant | On repart de zéro dans ce repo, l'ancien code est archivé |
+| Support | Une seule app native iPhone et Android, plus un dashboard web coach |
+| Joueurs | Pas d'écran joueur en V1, la sélection part vers WhatsApp |
+| Convocation | Présent par défaut, pas de réponse attendue |
+| Chimie | Deux niveaux : simple en V1, enrichie quand les feuilles de match existent |
+| Réglage de la chimie | Une page de curseurs réservée au fondateur |
+| Multi-sport | Sport, postes, formations et critères de chimie sont des réglages. Écrans 100 % football |
+| Qui paie | Le coach. Le club plus tard, avec la formule Club |
+| Formules | Solo et Solo+, mensuelles ou annuelles, 14 jours d'essai |
+| Pilote | Gratuit saison 2027-2028 pour 2 coachs connus, adultes uniquement |
+| Tactik Stats | Reporté, sans profil public de joueur |
+| Environnements | Test puis production, toujours dans cet ordre |
+| Langues | Français et anglais dès le départ |
+
+## Réussite
+
+Deux équipes pilotes utilisent l'app chaque semaine pendant un mois, et 3 coachs qu'Antoine ne connaît pas précommandent avant le 1er juillet 2027.
+
+## Questions ouvertes
+
+| Question | Qui | Ticket |
+| --- | --- | --- |
+| Source des données de matchs | Claude enquête, Antoine écrit à l'ACFF et tranche | TTK-8, TTK-9, TTK-10 |
+| Prix exacts de Solo et Solo+ | Antoine | TTK-11 |
+| Stripe ou Mollie | Antoine | TTK-22 |
+| Ce qu'on reprend de Freekick | Antoine | TTK-4 |
+
+Le vocabulaire du projet est dans [docs/glossary.md](docs/glossary.md), le suivi du parcours dans [docs/journey.md](docs/journey.md).

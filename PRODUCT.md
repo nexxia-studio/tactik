@@ -50,6 +50,8 @@ WhatsApp reste le canal de groupe : ce n'est pas pour le remplacer qu'un coach p
 | Données de matchs | Licence VoetbalInBelgië, 100 € par série et par saison, activée série par série. La saisie par le coach reste le filet |
 | Tactik Stats | Reporté, sans profil public de joueur |
 | Environnements | Test puis production, toujours dans cet ordre |
+| Paiement | Stripe, abonnement pris sur le site web, jamais dans l'app |
+| Connexion | Code reçu par e-mail, sans mot de passe |
 | Langues | Français et anglais dès le départ |
 
 ## Réussite
@@ -63,7 +65,6 @@ Deux équipes pilotes utilisent l'app chaque semaine pendant un mois, et 3 coach
 | Accord écrit de VoetbalInBelgië pour un usage en app payante | Antoine | TTK-52 |
 | Partenariat de données avec l'Union belge | Antoine | TTK-53 |
 | Prix exacts de Solo et Solo+ | Antoine | TTK-11 |
-| Stripe ou Mollie | Antoine | TTK-22 |
 | Ce qu'on reprend de Freekick | Antoine | TTK-4 |
 
-Le vocabulaire du projet est dans [docs/glossary.md](docs/glossary.md), le suivi du parcours dans [docs/journey.md](docs/journey.md).
+L'architecture est dans [docs/architecture.md](docs/architecture.md). Le vocabulaire du projet est dans [docs/glossary.md](docs/glossary.md), le suivi du parcours dans [docs/journey.md](docs/journey.md).

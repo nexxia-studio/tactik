@@ -41,7 +41,8 @@ Statuts : à faire · en cours · en attente de preuve · fait · reportée : ra
 | 2026-12-23 | 1 | Repartir de zéro dans ce repo, ancien code archivé | Cloisonnement entre clubs, rôles et multi-sport étaient faux à la base. Les écrans servent de maquette |
 | 2026-12-23 | 1 | V1 = effectif, séances, convocation, présences, composition, feuille de match | La plus petite chose utile à une équipe pendant un mois |
 | 2026-12-23 | 1 | Pas d'écran joueur en V1 | Le coach est le client. La sélection part vers WhatsApp |
-| 2026-12-23 | 1 | Données de matchs encodées à la main en V1 | Aucun accord de données. Les données automatiques restent une condition de vente |
+| 2026-12-23 | 2 | Calendrier et classement automatiques dans la V1, via VoetbalInBelgië | 100 € par série et par saison, fichiers d'exemple fournis pour développer. Condition de vente d'Antoine |
+| 2026-12-23 | 2 | Pas de lecture sauvage des données de la fédération | Usage commercial interdit, et un contact existe à l'Union belge pour négocier proprement |
 | 2026-12-23 | 1 | Chimie en deux niveaux | Le niveau complet dépend de statistiques que la V1 n'a pas |
 | 2026-12-23 | 1 | App native plutôt qu'installable depuis le navigateur | Usage au bord du terrain, notifications à venir |
 | 2026-12-23 | 1 | Le coach paie, deux formules Solo et Solo+ | Vendre à un comité de club prend des mois |
@@ -55,13 +56,13 @@ Statuts : à faire · en cours · en attente de preuve · fait · reportée : ra
 | --- | --- | --- | --- |
 | 5 entretiens avec des coachs | Les faits confirment le problème décrit | Antoine | 31 janvier 2027 |
 | Précommande | 3 coachs inconnus paient | Antoine | 1er juillet 2027 |
-| Source des données de matchs | Une voie légale et stable existe | Claude enquête, Antoine tranche | 15 février 2027 |
+| Accord VoetbalInBelgië | Usage en app payante confirmé par écrit | Antoine | 15 janvier 2027 |
 
 ## Prochaines actions
 
 - [ ] Passer le repo en privé (TTK-3)
 - [ ] Guide d'entretien, puis 5 entretiens (TTK-5, TTK-6)
-- [ ] Enquête données et courrier à l'ACFF (TTK-8, TTK-9)
+- [ ] Mail à VoetbalInBelgië et prise de contact à l'Union belge (TTK-52, TTK-53)
 - [ ] Architecture : modèle de données et cloisonnement entre clubs (TTK-20)
 - [ ] Archiver l'ancien code et ajouter le kit (TTK-28, TTK-29)
 

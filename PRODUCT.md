@@ -19,7 +19,8 @@ WhatsApp reste le canal de groupe : ce n'est pas pour le remplacer qu'un coach p
 ## Version 1
 
 - **Effectif** : le coach crée ses joueurs, avec poste préféré et secondaire.
-- **Séances et matchs** planifiés, encodés à la main.
+- **Séances** planifiées par le coach.
+- **Calendrier et classement automatiques** pour les matchs de championnat, via une licence VoetbalInBelgië. Dernier module de la V1. Le coach garde la main pour les amicaux et pour corriger.
 - **Convocation** : joueurs présents par défaut, message prêt à envoyer au groupe WhatsApp.
 - **Présences** cochées au bord du terrain.
 - **Composition** : deux ou trois compositions en cartes, avec chimie de niveau 1, exportées en image.
@@ -28,8 +29,8 @@ WhatsApp reste le canal de groupe : ce n'est pas pour le remplacer qu'un coach p
 
 ## Hors périmètre
 
-- Écran joueur, exercices, amendes, statistiques, classement.
-- Données officielles automatiques : condition de vente, pas du pilote.
+- Écran joueur, exercices, amendes, statistiques de joueurs.
+- Données venant directement de la fédération : à négocier avec l'Union belge.
 - Mineurs, formule Club, Tactik Stats, super-dashboard, autres sports.
 
 ## Décisions prises
@@ -46,6 +47,7 @@ WhatsApp reste le canal de groupe : ce n'est pas pour le remplacer qu'un coach p
 | Qui paie | Le coach. Le club plus tard, avec la formule Club |
 | Formules | Solo et Solo+, mensuelles ou annuelles, 14 jours d'essai |
 | Pilote | Gratuit saison 2027-2028 pour 2 coachs connus, adultes uniquement |
+| Données de matchs | Licence VoetbalInBelgië, 100 € par série et par saison, activée série par série. La saisie par le coach reste le filet |
 | Tactik Stats | Reporté, sans profil public de joueur |
 | Environnements | Test puis production, toujours dans cet ordre |
 | Langues | Français et anglais dès le départ |
@@ -58,7 +60,8 @@ Deux équipes pilotes utilisent l'app chaque semaine pendant un mois, et 3 coach
 
 | Question | Qui | Ticket |
 | --- | --- | --- |
-| Source des données de matchs | Claude enquête, Antoine écrit à l'ACFF et tranche | TTK-8, TTK-9, TTK-10 |
+| Accord écrit de VoetbalInBelgië pour un usage en app payante | Antoine | TTK-52 |
+| Partenariat de données avec l'Union belge | Antoine | TTK-53 |
 | Prix exacts de Solo et Solo+ | Antoine | TTK-11 |
 | Stripe ou Mollie | Antoine | TTK-22 |
 | Ce qu'on reprend de Freekick | Antoine | TTK-4 |

@@ -4,29 +4,28 @@ Dernière mise à jour : 23 décembre 2026. Ce sont des prix à tester, pas des 
 
 ## Sur quoi porte le prix
 
-Par équipe, payé par le coach. Le club paiera plus tard, avec la formule Club.
+Par coach. L'abonnement est attaché au coach et ouvre les équipes dont il est propriétaire, un adjoint ne paie pas (voir [architecture.md](architecture.md)). Le club paiera plus tard, avec la formule Club.
+
+Le coach s'abonne sur le site web, avec Stripe, pas dans l'app (fiche [0003](decisions/0003-abonnement-web-stripe.md)).
 
 ## Formules
 
 | Formule | Contenu | Prix à tester |
 | --- | --- | --- |
-| Gratuit | Effectif, séances, convocation, présences, pour une équipe | 0 € |
-| Solo | Compo en cartes, chimie, export en image, bilan de présences, feuille de match | 4,99 € par mois ou 39 € la saison, 14 jours d'essai |
+| Gratuit | Effectif, séances, matchs saisis à la main, convocation, présences, pour une équipe | 0 € |
+| Solo | Compo en cartes, chimie, export en image, bilan de présences, feuille de match, calendrier et classement automatiques | 4,99 € par mois ou 39 € la saison, 14 jours d'essai |
 | Solo+ | Plus tard. Contenu à décider | 9,99 € par mois |
 
 Pourquoi une base gratuite : convocations et présences sont gratuites chez les concurrents. Faire payer la base, c'est se battre contre du gratuit sur les trois quarts du produit. Le gratuit remplit l'app, la compo fait payer.
 
-## À trancher : où vont le calendrier et le classement automatiques
+## Calendrier et classement automatiques : dans Solo
 
-Le calendrier et le classement automatiques sont dans la V1, via une licence VoetbalInBelgië à 100 € par série et par saison. Leur place dans les formules n'est pas décidée.
+Décidé par Antoine le 23 décembre 2026. C'est un avantage belge que les apps étrangères n'ont pas, et il renforce la seule formule payante.
 
-| Option | Pour | Contre |
-| --- | --- | --- |
-| Dans Solo | Renforce la seule formule payante avec un avantage belge que les apps étrangères n'ont pas | Un seul abonné Solo dans une série rapporte environ 27 € pour 100 € de licence |
-| Dans Solo+ | Le prix de 9,99 € couvre mieux la licence | Deux niveaux payants dès la V1 |
-| Dans Gratuit | Argument d'adoption très fort | 100 € par série sans aucun revenu en face |
-
-Quelle que soit l'option, une série coûte plus qu'elle ne rapporte tant que peu de ses coachs paient : il faut environ 4 abonnés Solo à la saison dans une même série pour couvrir la licence.
+- Coût : licence VoetbalInBelgië à 100 € par série et par saison, activée série par série.
+- Un abonné Solo à la saison laisse environ 31 €. Il faut donc environ 4 abonnés Solo dans une même série pour couvrir sa licence. En dessous, la série coûte plus qu'elle ne rapporte : c'est un coût d'acquisition assumé.
+- Risque : il n'existe pas d'accès direct et fiable aux données. Tout repose sur l'accord écrit de VoetbalInBelgië (expérience 4 dans [experiments.md](experiments.md)). Sans lui, le calendrier automatique sort de Solo et la saisie à la main reste la seule voie.
+- Options écartées : dans Solo+ (deux niveaux payants dès la V1), dans Gratuit (100 € par série sans revenu en face).
 
 ## Pilote
 
@@ -61,22 +60,24 @@ Ce qu'on en retient :
 | --- | --- |
 | « WhatsApp fait déjà le boulot » | La base est gratuite et le message de convocation part vers le groupe WhatsApp |
 | « Ce n'est pas à moi de payer » | 39 € la saison, et rien à payer pour la base |
+| « Il existe des apps gratuites » | Aucune n'a le calendrier et le classement de ta série, ni la compo en cartes |
 | « Encoder, c'est du travail en plus » | Effectif encodé par Antoine pour les pilotes, calendrier automatique |
 
 ## Ce qu'il reste par abonné
 
-Estimation, à faire valider par le comptable.
+Estimation, à faire valider par le comptable. L'abonnement est pris sur le web : pas de commission des stores, seulement les frais de Stripe, comptés ici à 1,5 % plus 0,25 € par paiement (à vérifier sur la grille de Stripe).
 
-| Prix payé | Après TVA de 21 % | Après commission des stores de 15 % |
+| Prix payé | Après TVA de 21 % | Après frais de Stripe |
 | --- | --- | --- |
-| 4,99 € par mois | 4,12 € | environ 3,50 € |
-| 39 € la saison | 32,23 € | environ 27 € |
-| 9,99 € par mois | 8,26 € | environ 7 € |
+| 4,99 € par mois | 4,12 € | environ 3,80 € |
+| 39 € la saison | 32,23 € | environ 31 € |
+| 9,99 € par mois | 8,26 € | environ 7,85 € |
 
-À 4,99 € par mois, il faut près de 290 coachs payants pour sortir 1 000 € net par mois, avant la licence de données.
+Les 0,25 € fixes pèsent lourd sur un paiement mensuel de 4,99 € : le forfait saison est plus rentable. À 4,99 € par mois, il faut environ 265 coachs payants pour sortir 1 000 € net par mois, avant la licence de données.
 
 ## À vérifier, et auprès de qui
 
 - TVA applicable et régime de l'entreprise : comptable.
-- Taux de commission réel d'Apple et de Google, et obligation de passer par leur paiement : conditions des deux stores.
+- Frais réels de Stripe, abonnements compris : grille de Stripe.
+- Conditions d'Apple et de Google pour une app sans lien d'achat : à relire avant le premier envoi aux stores (fiche 0003).
 - Prix finaux : les quatre questions de prix posées aux cinq coachs en entretien.

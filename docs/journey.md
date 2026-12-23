@@ -5,7 +5,7 @@ Dernière mise à jour : 23 décembre 2026
 ## En deux lignes
 
 Une app pour le coach de football amateur : effectif, convocations, présences et composition en cartes au même endroit.
-Cadrage validé, on repart de zéro dans ce repo. Offre et expériences posées, aucune preuve réelle à ce jour.
+Cadrage et architecture validés, on repart de zéro dans ce repo. Offre et expériences posées, aucune preuve réelle à ce jour.
 
 ## Phases
 
@@ -14,7 +14,7 @@ Cadrage validé, on repart de zéro dans ce repo. Offre et expériences posées,
 | 1. Cadrage | fait | PRODUCT.md, docs/glossary.md | Validé par Antoine le 23 décembre 2026 |
 | 2. Validation (bloquante) | en attente de preuve | docs/customer.md, docs/experiments.md, docs/offer.md | Verdict « à confirmer ». Débloquée par 2 pilotes signés. Les phases 3 à 6 peuvent avancer, pas la 8 |
 | 3. Marque | à faire | docs/positioning.md | |
-| 4. Architecture (bloquante) | à faire | docs/architecture.md, docs/decisions/ | |
+| 4. Architecture (bloquante) | fait | docs/architecture.md, docs/decisions/ | Validée par Antoine le 23 décembre 2026. Le test d'isolation se prouve en phase 7 |
 | 5. Juridique | à faire | docs/legal.md | Prépare l'accueil futur des mineurs |
 | 6. Design | à faire | DESIGN.md | Cartes de joueurs originales |
 | 7. Socle | à faire | docs/handoff.md | Kit nexxia-claude-kit à ajouter |
@@ -53,6 +53,13 @@ Statuts : à faire · en cours · en attente de preuve · fait · reportée : ra
 | 2026-12-23 | 2 | Prix à tester : Solo à 4,99 € par mois ou 39 € la saison | Bonne affaire selon le panel, sous le prix du marché. À confirmer en entretien |
 | 2026-12-23 | 2 | Deux pilotes signent une page datée avant le 31 janvier 2027 | Un engagement réel sans demander d'argent, qui débloque les modules |
 | 2026-12-23 | 2 | Précommande maintenue au 1er juillet 2027 | Antoine veut vendre quelque chose de concret. Les entretiens de janvier servent de filet |
+| 2026-12-23 | 2 | Calendrier et classement automatiques dans Solo | Avantage belge qui renforce la seule formule payante. Il faut environ 4 abonnés par série pour couvrir la licence |
+| 2026-12-23 | 4 | Le mur est autour de l'équipe | Le coach paie, un adjoint ou un successeur doit pouvoir entrer. Fiche 0001 |
+| 2026-12-23 | 4 | Un seul code (Expo) pour iPhone, Android et web | Seul à 30 h par semaine, deux apps doubleraient chaque écran. Fiche 0002 |
+| 2026-12-23 | 4 | Abonnement pris sur le site web, avec Stripe | Pas de commission des stores, essai et formules déjà prêts chez Stripe. Fiche 0003 |
+| 2026-12-23 | 4 | Supabase à Paris, espace Tactik séparé et gratuit jusqu'au pilote | L'espace actuel est plein, aucune vraie donnée à protéger pour l'instant. Fiche 0004 |
+| 2026-12-23 | 4 | Connexion par code reçu par e-mail, SMS plus tard si besoin | Pas de mot de passe, pas de coût ni de fraude aux envois. Fiche 0005 |
+| 2026-12-23 | 4 | Équipe permanente avec des saisons | L'effectif et l'historique suivent d'une année à l'autre. Fiche 0006 |
 
 ## En attente de preuve
 
@@ -72,16 +79,17 @@ Le détail des seuils et des règles de décision est dans docs/experiments.md.
 - [x] Guide d'entretien (TTK-5), dans docs/customer.md
 - [ ] 5 entretiens, dont 2 jeunes coachs de P3-P4 (TTK-6)
 - [ ] Page de pilote à faire signer aux 2 coachs (ticket à créer)
-- [ ] Trancher la place du calendrier automatique dans les formules (docs/offer.md)
-- [ ] Faire valider TVA et commission des stores par le comptable
+- [ ] Faire valider la TVA par le comptable et vérifier les frais Stripe
 - [ ] Mail à VoetbalInBelgië et prise de contact à l'Union belge (TTK-52, TTK-53)
-- [ ] Architecture : modèle de données et cloisonnement entre clubs (TTK-20)
+- [x] Architecture : modèle de données et cloisonnement entre équipes (TTK-20)
+- [ ] Créer l'espace Supabase Tactik avec deux bases neuves, puis supprimer les deux anciennes (TTK-24, Antoine)
+- [ ] Relire les conditions Apple et Google avant le premier envoi aux stores
 - [ ] Archiver l'ancien code et ajouter le kit (TTK-28, TTK-29)
 
 ## Repères
 
 - Repo (créé depuis le kit) : nexxia-studio/tactik. Antérieur au kit, qui reste à ajouter.
-- Stack retenue : à décider en phase 4. Point de départ : React Native, React, Supabase, Vercel, Sentry, PostHog.
+- Stack retenue : Expo (un seul code iPhone, Android, web), Supabase (Paris), Vercel, Stripe, Resend, Sentry, PostHog (Europe). Détail dans docs/architecture.md.
 - Linear (équipe) : Tactik, clé TTK.
 - Production : aucune.
-- Base de données : `tactik-staging` et `tactik-production` existent chez Supabase (Paris) mais sont en pause. À trancher en phase 4 (TTK-24).
+- Base de données : espace Supabase Tactik séparé à créer en phase 7. Les anciennes `tactik-staging` et `tactik-production` sont en pause et seront supprimées par Antoine (TTK-24).

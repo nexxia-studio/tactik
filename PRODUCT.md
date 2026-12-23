@@ -45,11 +45,13 @@ WhatsApp reste le canal de groupe : ce n'est pas pour le remplacer qu'un coach p
 | Réglage de la chimie | Une page de curseurs réservée au fondateur |
 | Multi-sport | Sport, postes, formations et critères de chimie sont des réglages. Écrans 100 % football |
 | Qui paie | Le coach. Le club plus tard, avec la formule Club |
-| Formules | Base gratuite pour une équipe. Solo au mois ou à la saison, 14 jours d'essai. Solo+ plus tard. Détail dans docs/offer.md |
+| Formules | Base gratuite pour une équipe. Solo au mois ou à la saison, 14 jours d'essai, avec la compo en cartes et le calendrier automatique. Solo+ plus tard. Détail dans docs/offer.md |
 | Pilote | Gratuit saison 2027-2028 pour 2 coachs connus, adultes uniquement |
 | Données de matchs | Licence VoetbalInBelgië, 100 € par série et par saison, activée série par série. La saisie par le coach reste le filet |
 | Tactik Stats | Reporté, sans profil public de joueur |
 | Environnements | Test puis production, toujours dans cet ordre |
+| Paiement | Stripe, abonnement pris sur le site web, jamais dans l'app |
+| Connexion | Code reçu par e-mail, sans mot de passe |
 | Langues | Français et anglais dès le départ |
 
 ## Réussite
@@ -63,8 +65,6 @@ Deux équipes pilotes utilisent l'app chaque semaine pendant un mois, et 3 coach
 | Accord écrit de VoetbalInBelgië pour un usage en app payante | Antoine | TTK-52 |
 | Partenariat de données avec l'Union belge | Antoine | TTK-53 |
 | Prix de Solo : 4,99 € par mois ou 39 € la saison à tester en entretien | Antoine | TTK-11 |
-| Place du calendrier automatique dans les formules | Antoine | docs/offer.md |
-| Stripe ou Mollie | Antoine | TTK-22 |
 | Ce qu'on reprend de Freekick | Antoine | TTK-4 |
 
-Le vocabulaire du projet est dans [docs/glossary.md](docs/glossary.md), le suivi du parcours dans [docs/journey.md](docs/journey.md).
+L'architecture est dans [docs/architecture.md](docs/architecture.md). Le vocabulaire du projet est dans [docs/glossary.md](docs/glossary.md), le suivi du parcours dans [docs/journey.md](docs/journey.md).

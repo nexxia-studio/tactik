@@ -78,7 +78,7 @@ Le détail des seuils et des règles de décision est dans docs/experiments.md.
 - [ ] Passer le repo en privé (TTK-3)
 - [x] Guide d'entretien (TTK-5), dans docs/customer.md
 - [ ] 5 entretiens, dont 2 jeunes coachs de P3-P4 (TTK-6)
-- [ ] Page de pilote à faire signer aux 2 coachs (ticket à créer)
+- [ ] Page de pilote à faire signer aux 2 coachs (TTK-54)
 - [ ] Faire valider la TVA par le comptable et vérifier les frais Stripe
 - [ ] Mail à VoetbalInBelgië et prise de contact à l'Union belge (TTK-52, TTK-53)
 - [x] Architecture : modèle de données et cloisonnement entre équipes (TTK-20)

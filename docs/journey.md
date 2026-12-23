@@ -5,14 +5,14 @@ Dernière mise à jour : 23 décembre 2026
 ## En deux lignes
 
 Une app pour le coach de football amateur : effectif, convocations, présences et composition en cartes au même endroit.
-Cadrage et architecture validés, on repart de zéro dans ce repo. Rien n'a encore été testé auprès de vrais coachs.
+Cadrage et architecture validés, on repart de zéro dans ce repo. Offre et expériences posées, aucune preuve réelle à ce jour.
 
 ## Phases
 
 | Phase | Statut | Document | Note |
 | --- | --- | --- | --- |
 | 1. Cadrage | fait | PRODUCT.md, docs/glossary.md | Validé par Antoine le 23 décembre 2026 |
-| 2. Validation (bloquante) | à faire | docs/customer.md, docs/experiments.md, docs/offer.md | Aucune preuve à ce jour |
+| 2. Validation (bloquante) | en attente de preuve | docs/customer.md, docs/experiments.md, docs/offer.md | Verdict « à confirmer ». Débloquée par 2 pilotes signés. Les phases 3 à 6 peuvent avancer, pas la 8 |
 | 3. Marque | à faire | docs/positioning.md | |
 | 4. Architecture (bloquante) | fait | docs/architecture.md, docs/decisions/ | Validée par Antoine le 23 décembre 2026. Le test d'isolation se prouve en phase 7 |
 | 5. Juridique | à faire | docs/legal.md | Prépare l'accueil futur des mineurs |
@@ -49,6 +49,11 @@ Statuts : à faire · en cours · en attente de preuve · fait · reportée : ra
 | 2026-12-23 | 1 | Adultes uniquement pour le pilote | Les mineurs attendent le volet juridique |
 | 2026-12-23 | 1 | Tactik Stats reporté | Aucun profil public de joueur. À rediscuter après 50 coachs payants |
 | 2026-12-23 | 1 | Suivi dans Linear, équipe Tactik (TTK) | Le kit et les skills y créent déjà leurs tickets |
+| 2026-12-23 | 2 | Base gratuite, une seule formule payante (Solo) au lancement, Solo+ plus tard | La base est gratuite chez les concurrents. Seule la compo en cartes se vend. Remplace « deux formules Solo et Solo+ » |
+| 2026-12-23 | 2 | Prix à tester : Solo à 4,99 € par mois ou 39 € la saison | Bonne affaire selon le panel, sous le prix du marché. À confirmer en entretien |
+| 2026-12-23 | 2 | Deux pilotes signent une page datée avant le 31 janvier 2027 | Un engagement réel sans demander d'argent, qui débloque les modules |
+| 2026-12-23 | 2 | Précommande maintenue au 1er juillet 2027 | Antoine veut vendre quelque chose de concret. Les entretiens de janvier servent de filet |
+| 2026-12-23 | 2 | Calendrier et classement automatiques dans Solo | Avantage belge qui renforce la seule formule payante. Il faut environ 4 abonnés par série pour couvrir la licence |
 | 2026-12-23 | 4 | Le mur est autour de l'équipe | Le coach paie, un adjoint ou un successeur doit pouvoir entrer. Fiche 0001 |
 | 2026-12-23 | 4 | Un seul code (Expo) pour iPhone, Android et web | Seul à 30 h par semaine, deux apps doubleraient chaque écran. Fiche 0002 |
 | 2026-12-23 | 4 | Abonnement pris sur le site web, avec Stripe | Pas de commission des stores, essai et formules déjà prêts chez Stripe. Fiche 0003 |
@@ -58,16 +63,23 @@ Statuts : à faire · en cours · en attente de preuve · fait · reportée : ra
 
 ## En attente de preuve
 
+Le détail des seuils et des règles de décision est dans docs/experiments.md.
+
 | Expérience | Seuil fixé | Qui | Pour quand |
 | --- | --- | --- | --- |
-| 5 entretiens avec des coachs | Les faits confirment le problème décrit | Antoine | 31 janvier 2027 |
-| Précommande | 3 coachs inconnus paient | Antoine | 1er juillet 2027 |
+| 5 entretiens avec des coachs | 3 sur 5 racontent d'eux-mêmes un fait récent sur au moins 2 des 3 douleurs | Antoine | 31 janvier 2027 |
+| Compo montrée en fin d'entretien | 3 sur 5 la demandent ou donnent le nom d'un coach | Antoine | 31 janvier 2027 |
+| Pilote signé | 2 coachs signent une page datée | Antoine | 31 janvier 2027 |
+| Précommande | 3 coachs inconnus paient Solo | Antoine | 1er juillet 2027 |
 | Accord VoetbalInBelgië | Usage en app payante confirmé par écrit | Antoine | 15 janvier 2027 |
 
 ## Prochaines actions
 
 - [ ] Passer le repo en privé (TTK-3)
-- [ ] Guide d'entretien, puis 5 entretiens (TTK-5, TTK-6)
+- [x] Guide d'entretien (TTK-5), dans docs/customer.md
+- [ ] 5 entretiens, dont 2 jeunes coachs de P3-P4 (TTK-6)
+- [ ] Page de pilote à faire signer aux 2 coachs (TTK-54)
+- [ ] Faire valider la TVA par le comptable et vérifier les frais Stripe
 - [ ] Mail à VoetbalInBelgië et prise de contact à l'Union belge (TTK-52, TTK-53)
 - [x] Architecture : modèle de données et cloisonnement entre équipes (TTK-20)
 - [ ] Créer l'espace Supabase Tactik avec deux bases neuves, puis supprimer les deux anciennes (TTK-24, Antoine)
